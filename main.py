@@ -21,10 +21,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ven
 import makefun_bot  # noqa: E402
 
 STAKE_LAMPORTS = 20_000_000  # 0.02 SOL, above the 0.01 SOL round-trip floor
-MIN_TRADES = 15
+MIN_TRADES = 16
 MAX_AGE_SLOTS = 3_000
 MAX_HOLD_SLOTS = 3_000
-TAKE_PROFIT = 1.35
+TAKE_PROFIT = 1.34
 STOP_LOSS = 0.80
 TRAIL_ARM = 1.15
 TRAIL_DROP = 0.85
