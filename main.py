@@ -30,6 +30,8 @@ TRAIL_ARM = 1.15
 TRAIL_DROP = 0.85
 BUY_SLIPPAGE_BPS = 500
 SELL_SLIPPAGE_BPS = 1_000
+# Entry price floor vs first seen, as a percent: skip coins already down >30%.
+PRICE_FLOOR_PERCENT = 70
 
 first_price = {}   # mint -> (virtual_quote, virtual_token, slot) first seen
 bought = set()     # mints ever bought (never rebuy)
@@ -91,8 +93,9 @@ def on_batch(state, batch):
         if slot - born > MAX_AGE_SLOTS or curve.virtual_token_reserves <= 0:
             continue
         # Price vs first seen, cross-multiplied to stay in integers:
-        # (vq/vt) >= 0.70 * (fq/ft)
-        if curve.virtual_quote_reserves * ft * 100 < fq * curve.virtual_token_reserves * 70:
+        # (vq/vt) >= (PRICE_FLOOR_PERCENT/100) * (fq/ft)
+        if (curve.virtual_quote_reserves * ft * 100
+                < fq * curve.virtual_token_reserves * PRICE_FLOOR_PERCENT):
             continue
         if state.max_buy_lamports(mint) < STAKE_LAMPORTS:
             continue
